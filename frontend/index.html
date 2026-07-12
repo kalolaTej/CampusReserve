@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusReserve - Smart Campus Resource Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        body{ 
+            background-color: #c5d6f5e3; 
+        }
+
+        .landing-nav{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 3px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo{ 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: #2563EB; 
+        }
+        .navbar{
+            display: flex; 
+            gap: 50px; 
+            align-items: center;
+            font-size: 17px;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #ecf6ff;
+        }
+        .hero h1{ 
+            font-size: 3.5rem; 
+            margin-bottom: 20px; 
+            color: #0F172A; 
+            max-width: 800px; 
+            line-height: 1.2; 
+        }
+        .hero p{ 
+            font-size: 1.2rem; 
+            color: #475569; 
+            max-width: 600px; 
+            margin: 0 auto 40px auto; 
+        }
+        .hero-buttons{ 
+            display: flex; 
+            gap: 15px; 
+            justify-content: center; 
+        }
+        
+        .section{ 
+            padding: 50px 5%;
+        }
+        .section-title{ 
+            text-align: center;
+            margin-bottom: 50px; 
+        }
+        .section-title h2{ 
+            font-size: 2.5rem; 
+            color: #0F172A; 
+            margin-bottom: 15px; 
+        }
+        .section-title p{ 
+            color: #475569; 
+            font-size: 1.1rem; 
+            max-width: 600px; 
+            margin: 0 auto; 
+        }
+        
+        .feature-card 
+        { 
+            text-align: center; 
+            padding: 40px 30px; 
+            border: none; 
+            background: #ecf6ff; 
+            transition: transform 0.3s ease; }
+        .feature-card:hover{ 
+            transform: translateY(-5px); 
+        }
+        .feature-card i{ 
+            font-size: 3rem; 
+            color: #2563EB; 
+            margin-bottom: 20px; 
+        }
+        
+        .step-container{ 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 40px; 
+        }
+        .step-number{ 
+            width: 60px; 
+            height: 60px; 
+            background-color: #2563EB; 
+            color: white; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            margin-right: 30px; 
+            flex-shrink: 0; 
+        }
+        .step-content h3{ 
+            font-size: 1.5rem; 
+            margin-bottom: 10px; 
+        }
+        
+        .stats-section{ 
+            background-color: #2563EB; 
+            color: white; 
+            padding: 50px 5%; 
+            text-align: center; 
+        }
+        .stat-item h3{ 
+            font-size: 3rem; 
+            color: white; 
+            margin-bottom: 10px; 
+        }
+        
+        .cta-section{ 
+            text-align: center; 
+            padding: 50px 20px; 
+            background-color: #ecf6ff; 
+        }
+        
+        .footer{ 
+            background-color: #0F172A; 
+            color: #94a3b8; 
+            padding: 50px 5% 20px 5%; 
+        }
+        .footer-grid 
+        { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 40px; 
+            margin-bottom: 40px;
+        }
+        .footer h4{ 
+            color: white;
+            margin-bottom: 20px; 
+            font-size: 1.2rem; 
+        }
+        .footer ul{ 
+            list-style: none; 
+            padding: 0; 
+        }
+        .footer ul li{ 
+            margin-bottom: 10px; 
+        }
+        .footer a{ 
+            color: #94a3b8; 
+        }
+        .footer a:hover{
+            color: white; 
+        }
+        .footer-bottom{ 
+            text-align: center; 
+            font-size: small;
+        }
+    </style>
+</head>
+<body>
+    <nav class="landing-nav">
+        <div class="logo">
+            <i class="fa-solid fa-building-columns"></i> CampusReserve
+        </div>
+        <div class="navbar">
+            <a href="#features" style="color: #475569; font-weight: 500;">Features</a>
+            <a href="#how-it-works" style="color: #475569; font-weight: 500;">How it Works</a>
+            <a href="pages/login.html" class="btn btn-secondary">Login</a>
+            <a href="pages/register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Smart Campus Resource Management</h1>
+        <p>Book classrooms, laboratories, study cabins, and conference rooms instantly. The all-in-one platform for students, faculty, and administrators.</p>
+        <div class="hero-buttons">
+            <a href="pages/register.html" class="btn btn-primary" style="font-size: 1.3rem; padding: 15px 30px;">Get Started</a>
+            <a href="#how-it-works" class="btn btn-secondary" style="font-size: 1.3rem; padding: 15px 30px;">Learn More</a>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="section-title">
+            <h2>Why Use CampusReserve?</h2>
+            <p>We simplify the way campus resources are managed and utilized, providing a seamless experience for everyone.</p>
+        </div>
+        <div class="grid grid-cols-3">
+            <div class="card feature-card">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Real-Time Booking</h3>
+                <p class="mt-2 text-sm text-gray">Check availability instantly and reserve resources in just a few clicks without any paperwork.</p>
+            </div>
+            <div class="card feature-card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h3>Manage Schedules</h3>
+                <p class="mt-2 text-sm text-gray">View your upcoming bookings on a unified calendar, avoid clashes, and stay perfectly organized.</p>
+            </div>
+            <div class="card feature-card">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h3>Insightful Reports</h3>
+                <p class="mt-2 text-sm text-gray">Administrators can track resource utilization with detailed analytics and graphical reports.</p>
+            </div>
+            <div class="card feature-card">
+                <i class="fa-solid fa-bell"></i>
+                <h3>Instant Notifications</h3>
+                <p class="mt-2 text-sm text-gray">Receive email and SMS alerts for booking approvals, modifications, and approaching schedules.</p>
+            </div>
+            <div class="card feature-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Role-Based Access</h3>
+                <p class="mt-2 text-sm text-gray">Customized dashboards for students, faculty, and admins ensuring secure and relevant access.</p>
+            </div>
+            <div class="card feature-card">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <h3>Fully Responsive</h3>
+                <p class="mt-2 text-sm text-gray">Access the platform seamlessly from your laptop, tablet, or mobile phone on the go.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section" style="background-color: #ecf6ff;">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Booking a resource has never been easier. Just follow these simple steps.</p>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="step-container">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Browse Available Resources</h3>
+                    <p class="text-gray">Use the smart search and filtering options to find the exact classroom, lab, or study cabin you need based on capacity and facilities.</p>
+                </div>
+            </div>
+            <div class="step-container">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Select Date and Time</h3>
+                    <p class="text-gray">Check the real-time calendar to see open slots. Pick your preferred start and end time for the reservation.</p>
+                </div>
+            </div>
+            <div class="step-container">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Submit Request</h3>
+                    <p class="text-gray">Fill in a brief purpose for the booking. For some resources, this is instantly approved; for others, an admin will review it.</p>
+                </div>
+            </div>
+            <div class="step-container">
+                <div class="step-number"><i class="fa-solid fa-check"></i></div>
+                <div class="step-content">
+                    <h3>Confirmation</h3>
+                    <p class="text-gray">Receive a confirmation notification. Your booking will now appear on your personal dashboard and calendar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="grid grid-cols-4">
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Campus Resources</p>
+            </div>
+            <div class="stat-item">
+                <h3>3,000+</h3>
+                <p>Actives Students</p>
+            </div>
+            <div class="stat-item">
+                <h3>12,500+</h3>
+                <p>Successful Bookings</p>
+            </div>
+            <div class="stat-item">
+                <h3>99.9%</h3>
+                <p>Uptime</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: #0F172A;">Ready to get started?</h2>
+        <p style="font-size: 1.2rem; color: #475569; margin-bottom: 20px;">Join thousands of students and faculty managing campus life better.</p>
+        <a href="pages/register.html" class="btn btn-primary" style="font-size: 1.3rem; padding: 15px 40px;">Create an Account</a>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h3 style="color: white; margin-bottom: 15px; font-size: 1.5rem;"><i class="fa-solid fa-building-columns"></i> CampusReserve</h3>
+                <p>Making campus resource management smart, efficient, and accessible for everyone.</p>
+            </div>
+            <div>
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">How it works</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">User Guide</a></li>
+                    <li><a href="#">Status</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> support@campusreserve.com</li>
+                    <li><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> +91 1234567890</li>
+                </ul>
+                <div style="margin-top: 20px; display: flex; gap: 15px;">
+                    <a href="#" style="font-size: 1.5rem;"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" style="font-size: 1.5rem;"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" style="font-size: 1.5rem;"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CampusReserve. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="js/index.js"></script>
+</body>
+</html>
