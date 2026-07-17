@@ -56,3 +56,140 @@ a{
 .text-gray{
     color: #64748b;
 }
+
+.app-container{ 
+    display: flex;
+    min-height: 100vh; 
+}
+.sidebar{
+    width: 250px; 
+    background-color: white; 
+    display: flex; 
+    flex-direction: column; 
+    position: fixed; 
+    height: 100vh;
+    left: 0; 
+    top: 0; 
+    z-index: 100; 
+    transition: left 0.3s ease;
+}
+.sidebar-header{ 
+    padding: 20px; 
+    border-bottom: 1px solid #E2E8F0; 
+    font-size: 1.2rem; 
+    font-weight: bold;
+    color: #2563EB; 
+}
+.sidebar-menu{ 
+    list-style: none; 
+    padding: 10px 0; 
+    flex-grow: 1; 
+}
+.sidebar-menu li{ 
+    padding: 0 10px; 
+    margin-bottom: 5px; 
+}
+.sidebar-menu a{ 
+    display: block; 
+    padding: 12px 15px; 
+    color: #475569; 
+    border-radius: 8px; 
+    transition: background 0.2s, color 0.2s; 
+}
+.sidebar-menu a i{ 
+    width: 20px; 
+    margin-right: 10px; 
+    text-align: center; 
+}
+.sidebar-menu a:hover,.sidebar-menu a.active{ 
+    background-color: #eff6ff; 
+    color: #2563EB; 
+}
+
+.main-content{ 
+    flex: 1; 
+    margin-left: 250px; 
+    display: flex; 
+    flex-direction: column; 
+    min-width: 0; 
+}
+.top-navbar{
+    height: 72px; 
+    background-color: white; 
+    border-bottom: 1px solid #E2E8F0;
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    padding: 0 20px; 
+    position: sticky; 
+    top: 0; 
+    z-index: 99;
+}
+.nav-left{ 
+    display: flex; 
+    align-items: center; 
+}
+.menu-toggle{ 
+    display: none; 
+    background: none; 
+    border: none;
+    font-size: 1.2rem; 
+    color: #475569; 
+    cursor: pointer; 
+    margin-right: 15px; 
+}
+.search-bar{ 
+    position: relative; 
+    width: 300px; 
+}
+.search-bar i{ 
+    position: absolute; 
+    left: 12px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+}
+.search-bar input{ 
+    width: 100%;
+    padding: 10px 10px 10px 35px; 
+    border: 1px solid #8e95a0; 
+    border-radius: 10px; 
+}
+.search-bar input:focus{ 
+    border-color: #2563EB; 
+}
+.nav-right{ 
+    display: flex; 
+    align-items: center; 
+    gap: 20px; 
+}
+.notification-bell{ 
+    color: #475569; 
+    font-size: 1.2rem; 
+    cursor: pointer; 
+    position: relative; 
+}
+.notification-bell .badge{ 
+    position: absolute; 
+    top: -5px; 
+    right: -5px; 
+    background-color: #EF4444; 
+    color: white; 
+    font-size: 0.7rem; 
+    padding: 0 5px; 
+    border-radius: 50%; 
+}
+.user-profile{ 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    cursor: pointer; 
+}
+.user-profile img{ 
+    width: 35px; 
+    height: 35px; 
+    border-radius: 50%; 
+}
+.page-content{ 
+    padding: 20px; 
+    flex: 1; 
+}
