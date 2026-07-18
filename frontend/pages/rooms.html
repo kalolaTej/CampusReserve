@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources - CampusReserve</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/booking.css">
+    <link rel="stylesheet" href="../css/rooms.css" class="css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-building-columns"></i> <a href="../index.html">CampusReserve</a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="rooms.html" class="active"><i class="fa-solid fa-layer-group"></i> Resources</a></li>
+                <li><a href="bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a></li>
+                <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Calendar</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <!-- <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button> -->
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="resource-search" placeholder="Search resources...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="notification-bell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Tej+Kalola&background=2563EB&color=fff" alt="User">
+                        <span style="font-weight: 500;">Tej Kalola</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-content">
+                <div class="page-content-header">
+                    <h2>Campus Resources</h2>
+                </div>
+
+                <div class="card mb-3">
+                    <form class="filter-form">
+                        <div style="flex: 1; min-width: 150px;">
+                            <label style="display: block; margin-bottom: 5px;">Category</label>
+                            <select id="category-filter" class="form-control">
+                                <option value="All">All Categories</option>
+                                <option value="Laboratory">Laboratory</option>
+                                <option value="Seminar Hall">Seminar Hall</option>
+                                <option value="Study Cabin">Study Cabin</option>
+                                <option value="Conference Room">Conference Room</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label style="display: block; margin-bottom: 5px;">Availability</label>
+                            <select id="availability-filter" class="form-control">
+                                <option value="All">Any Status</option>
+                                <option value="Available">Available</option>
+                                <option value="Booked">Booked</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label style="display: block; margin-bottom: 5px;">Capacity</label>
+                            <select id="capacity-filter" class="form-control">
+                                <option value="All">Any Capacity</option>
+                                <option value="Small">1 - 10 (Small)</option>
+                                <option value="Medium">11 - 50 (Medium)</option>
+                                <option value="Large">50+ (Large)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button type="button" id="apply-filters" class="btn btn-primary" style="padding: 10px 20px;">Apply Filters</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="resources-container" class="grid grid-cols-3">
+                    
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/rooms.js"></script>
+</body>
+
+</html>
