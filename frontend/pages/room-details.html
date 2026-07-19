@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Details - CampusReserve</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-building-columns"></i> CampusReserve
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="rooms.html" class="active"><i class="fa-solid fa-layer-group"></i> Resources</a></li>
+                <li><a href="bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <h2>Resource Details</h2>
+                </div>
+                <div class="nav-right">
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=User&background=2563EB&color=fff" alt="User">
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-content" id="detail-content">
+                <div style="margin-bottom: 20px;">
+                    <a href="rooms.html" style="color: #64748b;"><i class="fa-solid fa-arrow-left"></i> Back to Resources</a>
+                </div>
+                <!-- data -->
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/booking.js"></script>
+</body>
+</html>
+
+
+
+
+
