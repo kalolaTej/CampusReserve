@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - CampusReserve</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">    
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html"><i class="fa-solid fa-building-columns"></i> CampusReserve</a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="rooms.html"><i class="fa-solid fa-layer-group"></i> Resources</a></li>
+                <li><a href="bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a></li>
+                <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Calendar</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+                <li><a href="settings.html" class="active"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <h2>Settings</h2>
+                </div>
+            </nav>
+
+            <div class="page-content">
+                <div class="grid grid-cols-1" style="max-width: 90%;">
+                    <div class="card mb-3">
+                        <h3 class="mb-3">Notification Preferences</h3>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #E2E8F0;">
+                            <div>
+                                <h4 style="margin-bottom: 5px;">Email Notifications</h4>
+                                <p class="text-sm" style="color: #64748b;">Receive emails for booking confirmations and reminders.</p>
+                            </div>
+                            <input type="checkbox" checked style="width: 20px; height: 20px;">
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0;">
+                            <div>
+                                <h4 style="margin-bottom: 5px;">SMS Alerts</h4>
+                                <p class="text-sm" style="color: #64748b;">Receive text messages for urgent changes or cancellations.</p>
+                            </div>
+                            <input type="checkbox" style="width: 20px; height: 20px;">
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-3">
+                        <h3 class="mb-3">Security</h3>
+                        <form id="password-form">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" class="form-control" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" class="form-control" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" class="form-control" placeholder="Confirm new password">
+                            </div>
+                            <button type="button" class="btn btn-primary mt-2" onclick="alert('Password Updated Successfully!')">Change Password</button>
+                        </form>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="mb-3 text-error">Danger Zone</h3>
+                        <p style="margin-bottom: 15px;">Once you delete your account, there is no going back. Please be careful.</p>
+                        <button type="button" class="btn btn-danger">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/utils.js"></script>
+</body>
+</html>
