@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - CampusReserve</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html"><i class="fa-solid fa-building-columns"></i> CampusReserve</a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="rooms.html"><i class="fa-solid fa-layer-group"></i> Resources</a></li>
+                <li><a href="bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a></li>
+                <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Calendar</a></li>
+                <li><a href="profile.html" class="active"><i class="fa-solid fa-user"></i> Profile</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <h2>User Profile</h2>
+                </div>
+            </nav>
+
+            <div class="page-content">
+                <div class="grid grid-cols-2">
+                    <div class="card text-center">
+                        <img src="https://ui-avatars.com/api/?name=Tej+Kalola&background=2563EB&color=fff&size=128" alt="Profile" style="border-radius: 50%; margin-bottom: 20px;">
+                        <h2 style="margin-bottom: 5px;">Tej Kalola</h2>
+                        <p class="text-sm" style="color: #64748b; margin-bottom: 15px;">3rd Year CSE Student</p>
+                        <span class="badge badge-primary">Student Account</span>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="mb-3">Personal Information</h3>
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" class="form-control" placeholder="Alice Johnson">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" class="form-control" placeholder="alice@student.campus.edu">
+                            </div>
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" class="form-control" placeholder="Computer Science and Engineering">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number (Optional)</label>
+                                <input type="text" class="form-control" placeholder="Enter phone number">
+                            </div>
+                            <button type="button" class="btn btn-primary mt-2" onclick="alert('Profile Updated!')">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/utils.js"></script>
+<script src="../js/profile.js"></script>
+</body>
+</html>
+
+
+
+
+
+
