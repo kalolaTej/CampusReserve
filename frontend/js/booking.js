@@ -4,13 +4,13 @@ document.addEventListener("DOMContentLoaded", function(){
     
     var resource=null;
     if(resourceId){
-        for (var i=0;i<resourcesData.length;i++) {
-            if (resourcesData[i].id==resourceId) {
+        for (var i=0;i<resourcesData.length;i++){
+            if (resourcesData[i].id==resourceId){
                 resource = resourcesData[i];
                 break;
             }
         }
-    } else {
+    } else{
         resource=resourcesData[0];
     }
     
@@ -48,4 +48,27 @@ document.addEventListener("DOMContentLoaded", function(){
         `;
         container.innerHTML+=html;
     }
+});
+
+document.addEventListener("DOMContentLoaded", function(){
+var tbody = document.querySelector("#bookings-table tbody");
+if (tbody && typeof bookingsData !== 'undefined'){
+    for (var i=0;i<bookingsData.length;i++){
+        var booking=bookingsData[i];
+        var badgeClass=booking.status==="Active" ? "badge-success" : "badge-primary";
+        
+        var tr=document.createElement("tr");
+        tr.innerHTML=`
+            <td>#${booking.id}</td>
+            <td><strong>${booking.resourceName}</strong></td>
+            <td>${booking.date}</td>
+            <td>${booking.startTime} - ${booking.endTime}</td>
+            <td><span class="badge ${badgeClass}">${booking.status}</span></td>
+            <td>
+                <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">Cancel</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    }
+}
 });
