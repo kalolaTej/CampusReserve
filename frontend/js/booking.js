@@ -46,7 +46,6 @@ document.addEventListener("DOMContentLoaded", function(){
                 </div>
             </div>
         `;
-        
         container.innerHTML+=html;
     }
 });

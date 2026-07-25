@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Resource - CampusReserve</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">    
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/booking.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html"><i class="fa-solid fa-building-columns"></i> CampusReserve</a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="rooms.html" class="active"><i class="fa-solid fa-layer-group"></i> Resources</a></li>
+                <li><a href="bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a></li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <h2>Book Resource</h2>
+                </div>
+            </nav>
+            <div class="page-content">
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="card">
+                        <h2 id="resource-name-title" class="mb-3">Booking Form</h2>
+                        <form id="booking-form">
+                            <div class="form-group">
+                                <label for="resource-select">Selected Resource</label>
+                                <select id="resource-select" class="form-control" required>
+                                    <!--by JS -->
+                                </select>
+                            </div>
+                            
+                            <div class="grid grid-cols-2">
+                                <div class="form-group">
+                                    <label for="date">Date</label>
+                                    <input type="date" id="date" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2">
+                                <div class="form-group">
+                                    <label for="start-time">Start Time</label>
+                                    <input type="time" id="start-time" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="end-time">End Time</label>
+                                    <input type="time" id="end-time" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="purpose">Purpose of Booking</label>
+                                <textarea id="purpose" class="form-control" rows="4" placeholder="Briefly describe why you need this resource..." required></textarea>
+                            </div>
+                            
+                            <div style="background-color: #f1f5f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                                <h4>Booking Summary</h4>
+                                <p class="text-sm mt-1" style="color: #64748b;">Please review your details before confirming.</p>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                            <a href="rooms.html" class="btn btn-secondary">Cancel</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/book_resources.js"></script>
+    <script src="../js/booking.js"></script>
+</body>
+</html>
+
+
+
+
+
+
