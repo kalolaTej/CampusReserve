@@ -130,13 +130,16 @@ a{
     align-items: center; 
 }
 .menu-toggle{ 
-    display: none; 
+    display: block;
     background: none; 
     border: none;
     font-size: 1.2rem; 
     color: #475569; 
     cursor: pointer; 
     margin-right: 15px; 
+}
+.menu-toggle:hover{
+    color: #2563EB;
 }
 .search-bar{ 
     position: relative; 

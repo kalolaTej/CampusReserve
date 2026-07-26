@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CampusReserve</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html"><i class="fa-solid fa-building-columns"></i> CampusReserve</a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard-admin.html" class="active"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="admin/admin-resources.html"><i class="fa-solid fa-layer-group"></i> Manage Resources</a></li>
+                <li><a href="admin/admin-users.html"><i class="fa-solid fa-users"></i> Manage Users</a></li>
+                <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Master Calendar</a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search system...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="notification-bell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notif-badge" class="badge">-</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Tej+Patel&background=EF4444&color=fff" alt="User">
+                        <span style="font-weight: 500;">System Admin</span>
+                    </div>
+                    <button id="logout-btn" class="btn btn-secondary" style="padding: 5px 10px;">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </nav>
+            <div class="page-content">
+                <h2 class="mb-3">Administrator Dashboard</h2>
+                <div class="grid grid-cols-4 mb-3">
+                    <div class="card text-center">
+                        <h3 id="stat-total-resources" class="text-primary" style="font-size: 2rem;"></h3>
+                        <p>Total Resources</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 id="stat-total-users" class="text-primary" style="font-size: 2rem;"></h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 id="stat-pending-approvals" class="text-warning" style="font-size: 2rem;"></h3>
+                        <p>Pending Approvals</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 id="stat-utilization" class="text-success" style="font-size: 2rem;"></h3>
+                        <p>Resource Utilization</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2">
+
+                    <div class="card">
+                        <h3 class="mb-2">Recent Booking Requests</h3>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Resource</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-requests-body">
+                                    <!--by js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="mb-2">System Alerts</h3>
+                        <ul id="system-alerts-list" style="list-style: none; padding: 0;">
+                            <!--  by js -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
