@@ -44,18 +44,26 @@ const resourcesData = [
 const bookingsData = [
     {
         id: 101,
-        resourceName: "Alan Turing Lab",
-        date: "2023-10-25",
-        startTime: "10:00",
-        endTime: "12:00",
+        resourceName: "Study Cabin B-12",
+        date: "Oct 26",
+        startTime: "14:00",
+        endTime: "16:00",
         status: "Active"
     },
     {
         id: 102,
-        resourceName: "Study Cabin B-12",
-        date: "2023-10-26",
-        startTime: "14:00",
-        endTime: "16:00",
+        resourceName: "Alan Turing Lab",
+        date: "Oct 28",
+        startTime: "10:00",
+        endTime: "12:00",
+        status: "Upcoming"
+    },
+    {
+        id: 103,
+        resourceName: "Conference Room Alpha",
+        date: "Oct 30",
+        startTime: "09:00",
+        endTime: "11:00",
         status: "Upcoming"
     }
 ];
@@ -74,5 +82,100 @@ const usersData = [
         role: "Faculty",
         email: "bob@campus.edu",
         department: "ECE"
+    }
+];
+
+const bookingHistoryData = [
+    {
+        id: "#105",
+        resourceName: "Conference Room Alpha", 
+        date: "2023-10-15", 
+        time: "09:00 - 11:00", 
+        status: "Completed"
+    },
+    { 
+        id: "#104", 
+        resourceName: "Alan Turing Lab", 
+        date: "2023-10-10", 
+        time: "13:00 - 15:00", 
+        status: "Completed" 
+    },
+    { 
+        id: "#100", 
+        resourceName: "Seminar Hall 1", 
+        date: "2023-10-05", 
+        time: "10:00 - 12:00", 
+        status: "Cancelled" 
+    },
+    { 
+        id: "#098", 
+        resourceName: "Study Cabin B-12", 
+        date: "2023-09-28", 
+        time: "14:00 - 16:00", 
+        status: "Completed" 
+    }
+];
+
+const popularResourcesData = [
+    { name: "Seminar Hall 1", category: "Seminar Hall", bookingsThisMonth: 45 },
+    { name: "Alan Turing Lab", category: "Laboratory", bookingsThisMonth: 32 },
+    { name: "Study Cabin B-12", category: "Study Cabin", bookingsThisMonth: 28 },
+    { name: "Conference Room Alpha", category: "Conference Room", bookingsThisMonth: 19 }
+];
+
+const facultyScheduleData = [
+    {
+        time: "09:00 - 11:00",
+        resource: "Seminar Hall 1",
+        purpose: "Data Structures Lecture"
+    },
+    {
+        time: "14:00 - 16:00",
+        resource: "Alan Turing Lab",
+        purpose: "Lab Session Batch A"
+    }
+];
+
+const adminStatsData = {
+    totalResources: 42,
+    totalUsers: 1250,
+    resourceUtilization: "85%",
+    totalBookings: 320
+};
+
+const pendingRequestsData = 
+[
+    { 
+        user: "Alice Johnson (Student)", 
+        resource: "Study Cabin B-12", 
+        date: "July 26" 
+    },
+    { 
+        user: "Dr. Smith (Faculty)", 
+        resource: "Seminar Hall 1", 
+        date: "July 27" 
+    },
+    { 
+        user: "Raj Patel (Student)", 
+        resource: "Conference Room Alpha", 
+        date: "July 28" 
+    }
+];
+
+const systemAlertsData = [
+    { 
+        type: "warning", 
+        icon: "fa-triangle-exclamation", 
+        message: "Server maintenance scheduled for Oct 30." 
+    },
+    { 
+        type: "info", 
+        icon: "fa-circle-info", 
+        message: "3 new faculty accounts pending verification." 
+    },
+    { 
+        type: "error", 
+        icon: "fa-wrench", 
+        message: "Projector in Room 102 reported broken." 
     }
 ];
