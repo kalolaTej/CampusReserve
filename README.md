@@ -67,7 +67,7 @@ The backend development is currently in progress. Upcoming features include:
 ## 📌Run Locally
 
 ```bash
-git clone https://github.com/your-username/CampusReserve.git
+git clone https://github.com/kalolaTek/CampusReserve.git
 cd CampusReserve
 ```
 
