@@ -13,20 +13,23 @@
 <body>
 
     <div class="app-container">
+        <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a href="../index.html"><i class="fa-solid fa-building-columns"></i> CampusReserve</a>
+                <i class="fa-solid fa-building-columns"></i> CampusReserve
             </div>
             <ul class="sidebar-menu">
                 <li><a href="dashboard-admin.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
-                <li><a href="admin-rooms.html"><i class="fa-solid fa-layer-group"></i> Manage Resources</a></li>
+                <li><a href="admin-resources.html"><i class="fa-solid fa-layer-group"></i> Manage Resources</a></li>
                 <li><a href="admin/admin-users.html"><i class="fa-solid fa-users"></i> Manage Users</a></li>
                 <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Master Calendar</a></li>
                 <li><a href="reports.html" class="active"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
             </ul>
         </aside>
 
+        <!-- Main Content -->
         <main class="main-content">
+            <!-- Navbar -->
             <nav class="top-navbar">
                 <div class="nav-left">
                     <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
@@ -34,6 +37,7 @@
                 </div>
             </nav>
 
+            <!-- Page Content -->
             <div class="page-content">
                 <div class="grid grid-cols-2 mb-3">
                     <div class="card">
@@ -58,6 +62,7 @@
                                         <th>Total Bookings (This Month)</th>
                                     </tr>
                                 </thead>
+                                <!-- Populated dynamically by chart-init.js from api.js -->
                                 <tbody id="popular-resources-body">
                                 </tbody>
                             </table>
@@ -67,6 +72,8 @@
             </div>
         </main>
     </div>
+
+    <!-- Chart.js & Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../js/api.js"></script>
     <script src="../js/utils.js"></script>

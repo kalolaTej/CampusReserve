@@ -1,4 +1,4 @@
-const resourcesData = [
+const defaultResourcesData = [
     {
         id: 1,
         name: "Alan Turing Lab",
@@ -41,6 +41,64 @@ const resourcesData = [
     }
 ];
 
+const defaultUsersData = [
+    {
+        id: 1,
+        name: "Alice Johnson",
+        role: "Student",
+        email: "alice@student.campus.edu",
+        department: "CSE"
+    },
+    {
+        id: 2,
+        name: "Dr. Bob Smith",
+        role: "Faculty",
+        email: "bob@campus.edu",
+        department: "ECE"
+    },
+    {
+        id: 3,
+        name: "Raj Patel",
+        role: "Student",
+        email: "raj@student.campus.edu",
+        department: "CSE"
+    }
+];
+
+function loadResources(){
+    var stored=localStorage.getItem("cr_resources_data");
+    if (stored){
+        try{ 
+            return JSON.parse(stored); 
+        } 
+        catch(e) {}
+    }
+    localStorage.setItem("cr_resources_data",JSON.stringify(defaultResourcesData));
+    return defaultResourcesData;
+}
+
+function saveResources(data){
+    localStorage.setItem("cr_resources_data",JSON.stringify(data));
+}
+
+function loadUsers(){
+    var stored=localStorage.getItem("cr_users_data");
+    if (stored){
+        try{ 
+            return JSON.parse(stored); 
+        } 
+        catch(e) {}
+    }
+    localStorage.setItem("cr_users_data",JSON.stringify(defaultUsersData));
+    return defaultUsersData;
+}
+
+function saveUsers(data){
+    localStorage.setItem("cr_users_data",JSON.stringify(data));
+}
+var resourcesData=loadResources();
+var usersData=loadUsers();
+
 const bookingsData = [
     {
         id: 101,
@@ -68,30 +126,13 @@ const bookingsData = [
     }
 ];
 
-const usersData = [
-    {
-        id: 1,
-        name: "Alice Johnson",
-        role: "Student",
-        email: "alice@student.campus.edu",
-        department: "CSE"
-    },
-    {
-        id: 2,
-        name: "Dr. Bob Smith",
-        role: "Faculty",
-        email: "bob@campus.edu",
-        department: "ECE"
-    }
-];
-
 const bookingHistoryData = [
-    {
-        id: "#105",
+    { 
+        id: "#105", 
         resourceName: "Conference Room Alpha", 
         date: "2023-10-15", 
         time: "09:00 - 11:00", 
-        status: "Completed"
+        status: "Completed" 
     },
     { 
         id: "#104", 
@@ -117,10 +158,26 @@ const bookingHistoryData = [
 ];
 
 const popularResourcesData = [
-    { name: "Seminar Hall 1", category: "Seminar Hall", bookingsThisMonth: 45 },
-    { name: "Alan Turing Lab", category: "Laboratory", bookingsThisMonth: 32 },
-    { name: "Study Cabin B-12", category: "Study Cabin", bookingsThisMonth: 28 },
-    { name: "Conference Room Alpha", category: "Conference Room", bookingsThisMonth: 19 }
+    { 
+        name: "Seminar Hall 1", 
+        category: "Seminar Hall", 
+        bookingsThisMonth: 45 
+    },
+    { 
+        name: "Alan Turing Lab", 
+        category: "Laboratory", 
+        bookingsThisMonth: 32 
+    },
+    { 
+        name: "Study Cabin B-12", 
+        category: "Study Cabin", 
+        bookingsThisMonth: 28 
+    },
+    { 
+        name: "Conference Room Alpha", 
+        category: "Conference Room", 
+        bookingsThisMonth: 19 
+    }
 ];
 
 const facultyScheduleData = [
@@ -143,8 +200,7 @@ const adminStatsData = {
     totalBookings: 320
 };
 
-const pendingRequestsData = 
-[
+const pendingRequestsData = [
     { 
         user: "Alice Johnson (Student)", 
         resource: "Study Cabin B-12", 
@@ -173,7 +229,7 @@ const systemAlertsData = [
         icon: "fa-circle-info", 
         message: "3 new faculty accounts pending verification." 
     },
-    { 
+    {
         type: "error", 
         icon: "fa-wrench", 
         message: "Projector in Room 102 reported broken." 

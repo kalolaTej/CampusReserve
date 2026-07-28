@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Resources - CampusReserve</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-building-columns"></i> CampusReserve
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="../dashboard-admin.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="admin-resources.html" class="active"><i class="fa-solid fa-layer-group"></i> Manage Resources</a></li>
+                <li><a href="admin-users.html"><i class="fa-solid fa-users"></i> Manage Users</a></li>
+                <li><a href="../calendar.html"><i class="fa-solid fa-calendar-days"></i> Master Calendar</a></li>
+                <li><a href="../reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <h2>Manage Resources</h2>
+                </div>
+                <div class="nav-right">
+                    <div class="search-bar" style="margin-right: 10px;">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="admin-resource-search" placeholder="Search resources...">
+                    </div>
+                    <button id="add-resource-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add New Resource
+                    </button>
+                </div>
+            </nav>
+
+            <div class="page-content">
+                <div class="card">
+                    <div class="table-container">
+                        <table class="table" id="admin-resources-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Capacity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- by js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/admin.js"></script>
+</body>
+</html>
