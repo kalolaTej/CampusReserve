@@ -67,4 +67,58 @@ document.addEventListener("DOMContentLoaded", function(){
             historyTbody.appendChild(tr);
         }
     }
+
+    var bookingsTableBody = document.querySelector("#bookings-table tbody");
+    if (bookingsTableBody && typeof bookingsData !== 'undefined') {
+        renderBookingsTable(bookingsData);
+    }
+
+    function renderBookingsTable(data) {
+        if (!bookingsTableBody) return;
+        bookingsTableBody.innerHTML = "";
+        if (data.length === 0) {
+            bookingsTableBody.innerHTML = '<tr><td colspan="6" class="text-center" style="padding:20px; color:#64748b;">No active or upcoming bookings found.</td></tr>';
+            return;
+        }
+        for (var k = 0; k < data.length; k++) {
+            var b = data[k];
+            var badgeClass = b.status === "Active" ? "badge-success" : (b.status === "Cancelled" ? "badge-danger" : "badge-warning");
+            var tr = document.createElement("tr");
+            var timeStr = b.time ? b.time : ((b.startTime || "") + (b.endTime ? " - " + b.endTime : ""));
+            tr.innerHTML = `
+                <td>#${b.id}</td>
+                <td><strong>${b.resourceName}</strong></td>
+                <td>${b.date}</td>
+                <td>${timeStr}</td>
+                <td><span class="badge ${badgeClass}">${b.status}</span></td>
+                <td>
+                    ${b.status !== "Cancelled" ? `<button class="btn btn-danger btn-sm cancel-booking-btn" data-id="${b.id}" style="padding: 4px 8px; font-size: 0.8rem;">Cancel</button>` : `<span style="color:#64748b;">-</span>`}
+                </td>
+            `;
+            bookingsTableBody.appendChild(tr);
+        }
+
+        var cancelBtns = bookingsTableBody.querySelectorAll(".cancel-booking-btn");
+        cancelBtns.forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                var id = this.getAttribute("data-id");
+                cancelBooking(id);
+            });
+        });
+    }
+
+    function cancelBooking(id) {
+        if (confirm("Are you sure you want to cancel this booking?")) {
+            for (var i = 0; i < bookingsData.length; i++) {
+                if (bookingsData[i].id == id) {
+                    bookingsData[i].status = "Cancelled";
+                    break;
+                }
+            }
+            if (typeof saveBookings === 'function') {
+                saveBookings(bookingsData);
+            }
+            renderBookingsTable(bookingsData);
+        }
+    }
 });

@@ -67,7 +67,9 @@ function loadFacultyDashboard(){
                 <td>${s.resource}</td>
                 <td>${s.purpose}</td>
                 <td>
-                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Modify</button>
+                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" onclick="modifyFacultySchedule(${i})">
+                        <i class="fa-solid fa-pen-to-square"></i> Modify
+                    </button>
                 </td>
             `;
             tbody.appendChild(tr);
@@ -82,7 +84,28 @@ function loadFacultyDashboard(){
     if(pendingEl) pendingEl.textContent = 1;
 }
 
+function modifyFacultySchedule(index){
+    if (typeof facultyScheduleData === 'undefined' || !facultyScheduleData[index]) return;
+    var item = facultyScheduleData[index];
+    var newTime = prompt("Modify Schedule Time:", item.time);
+    if (newTime === null) return;
+    var newPurpose = prompt("Modify Purpose:", item.purpose);
+    if (newPurpose === null) return;
+
+    item.time = newTime.trim() || item.time;
+    item.purpose = newPurpose.trim() || item.purpose;
+    alert("Schedule updated successfully!");
+    loadFacultyDashboard();
+}
+
 function loadAdminDashboard(){
+
+    var pendingCount = 0;
+    if (typeof pendingRequestsData !== 'undefined') {
+        for (var p = 0; p < pendingRequestsData.length; p++) {
+            if (pendingRequestsData[p].status === "Pending") pendingCount++;
+        }
+    }
 
     var totalResourcesEl=document.getElementById("stat-total-resources");
     var totalUsersEl=document.getElementById("stat-total-users");
@@ -91,29 +114,39 @@ function loadAdminDashboard(){
 
     if (totalResourcesEl) totalResourcesEl.textContent=adminStatsData.totalResources;
     if (totalUsersEl) totalUsersEl.textContent=adminStatsData.totalUsers.toLocaleString();
-    if (pendingApprovalsEl) pendingApprovalsEl.textContent=pendingRequestsData.length;
+    if (pendingApprovalsEl) pendingApprovalsEl.textContent=pendingCount;
     if (utilizationEl) utilizationEl.textContent=adminStatsData.resourceUtilization;
 
     var notifBadge=document.getElementById("notif-badge");
-    if (notifBadge) notifBadge.textContent=pendingRequestsData.length;
+    if (notifBadge) notifBadge.textContent=pendingCount;
     var tbody=document.getElementById("admin-requests-body");
-    if (tbody){
+    if (tbody && typeof pendingRequestsData !== 'undefined'){
         tbody.innerHTML="";
         for (var i=0;i<pendingRequestsData.length;i++) {
             var req=pendingRequestsData[i];
             var tr=document.createElement("tr");
+            var statusBadge = `<span class="badge badge-warning">Pending</span>`;
+            var actionBtns = `
+                <button class="btn btn-success" style="padding: 4px 8px; font-size: 0.8rem;" onclick="approveRequest(this, ${i})">
+                    <i class="fa-solid fa-check"></i>
+                </button>
+                <button class="btn btn-danger" style="padding: 4px 8px; font-size: 0.8rem;" onclick="rejectRequest(this, ${i})">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            if (req.status === "Approved") {
+                statusBadge = `<span class="badge badge-success">Approved</span>`;
+                actionBtns = `<span style='color:#22C55E; font-weight:500;'>Approved</span>`;
+            } else if (req.status === "Rejected") {
+                statusBadge = `<span class="badge badge-danger">Rejected</span>`;
+                actionBtns = `<span style='color:#EF4444; font-weight:500;'>Rejected</span>`;
+            }
+
             tr.innerHTML = `
                 <td>${req.user}</td>
                 <td>${req.resource}</td>
-                <td><span class="badge badge-warning">Pending</span></td>
-                <td>
-                    <button class="btn btn-success" style="padding: 4px 8px; font-size: 0.8rem;" onclick="approveRequest(this)">
-                        <i class="fa-solid fa-check"></i>
-                    </button>
-                    <button class="btn btn-danger" style="padding: 4px 8px; font-size: 0.8rem;" onclick="rejectRequest(this)">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </td>
+                <td>${statusBadge}</td>
+                <td>${actionBtns}</td>
             `;
             tbody.appendChild(tr);
         }
@@ -136,18 +169,44 @@ function loadAdminDashboard(){
         }
     }
 }
-function approveRequest(btn){
-    var row=btn.closest("tr");
-    row.querySelector(".badge").className = "badge badge-success";
-    row.querySelector(".badge").textContent = "Approved";
-    btn.closest("td").innerHTML = "<span style='color:#22C55E; font-weight:500;'>Approved</span>";
+function approveRequest(btn, index){
+    if (typeof pendingRequestsData !== 'undefined' && pendingRequestsData[index]) {
+        pendingRequestsData[index].status = "Approved";
+        if (typeof savePendingRequests === 'function') savePendingRequests(pendingRequestsData);
+
+        var reqId = pendingRequestsData[index].id;
+        var reqResource = pendingRequestsData[index].resource;
+        if (typeof bookingsData !== 'undefined') {
+            for (var b = 0; b < bookingsData.length; b++) {
+                if ((reqId && bookingsData[b].id == reqId) || bookingsData[b].resourceName === reqResource) {
+                    bookingsData[b].status = "Active";
+                    break;
+                }
+            }
+            if (typeof saveBookings === 'function') saveBookings(bookingsData);
+        }
+    }
+    loadAdminDashboard();
 }
 
-function rejectRequest(btn){
-    var row = btn.closest("tr");
-    row.querySelector(".badge").className = "badge badge-danger";
-    row.querySelector(".badge").textContent = "Rejected";
-    btn.closest("td").innerHTML = "<span style='color:#EF4444; font-weight:500;'>Rejected</span>";
+function rejectRequest(btn, index){
+    if (typeof pendingRequestsData !== 'undefined' && pendingRequestsData[index]) {
+        pendingRequestsData[index].status = "Rejected";
+        if (typeof savePendingRequests === 'function') savePendingRequests(pendingRequestsData);
+
+        var reqId = pendingRequestsData[index].id;
+        var reqResource = pendingRequestsData[index].resource;
+        if (typeof bookingsData !== 'undefined') {
+            for (var b = 0; b < bookingsData.length; b++) {
+                if ((reqId && bookingsData[b].id == reqId) || bookingsData[b].resourceName === reqResource) {
+                    bookingsData[b].status = "Cancelled";
+                    break;
+                }
+            }
+            if (typeof saveBookings === 'function') saveBookings(bookingsData);
+        }
+    }
+    loadAdminDashboard();
 }
 
 

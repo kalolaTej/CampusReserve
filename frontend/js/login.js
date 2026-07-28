@@ -24,7 +24,18 @@ document.addEventListener("DOMContentLoaded",function(){
                 alert("Incorrect password. Please try again.");
                 return;
             }
-            saveUser(email, role);
+
+            var savedRole = localStorage.getItem("cr_user_role");
+            if (savedRole && role.toLowerCase() !== savedRole.toLowerCase()) {
+                var formattedRole = savedRole.charAt(0).toUpperCase() + savedRole.slice(1);
+                alert("Incorrect role selected! This account is registered as " + formattedRole + ".");
+                return;
+            }
+
+            var existingName = localStorage.getItem("cr_user_name");
+            var displayName = (existingName && existingName.indexOf("@") === -1) ? existingName : email.split('@')[0];
+            displayName = displayName.charAt(0).toUpperCase() + displayName.slice(1);
+            saveUser(displayName, role);
             if(role==="student"){
                 window.location.href = "dashboard.html";
             } 

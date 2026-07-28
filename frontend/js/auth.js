@@ -5,17 +5,15 @@ function saveUser(name,role){
 }
 
 function saveCredentials(email,password){
-    console.log("Saving:", email, password);
     localStorage.setItem("cr_email",email);
-    localStorage.setItem("cr_password",password);
+    localStorage.setItem("cr_password",btoa(password));
 }
+
 function validateCredentials(email, password){
     var savedEmail=localStorage.getItem("cr_email");
     var savedPassword=localStorage.getItem("cr_password");
-    console.log("Entered:", email, password);
-    console.log("Stored :", savedEmail, savedPassword);
-
-    return email === savedEmail && password === savedPassword;
+    var checkPass = savedPassword ? (savedPassword === btoa(password) || savedPassword === password) : false;
+    return email === savedEmail && checkPass;
 }
 
 function getUser(){
@@ -28,22 +26,23 @@ function getUser(){
 
 function checkAuthStatus(){
     var user=getUser();
-    if (!user.isLoggedIn) {
-        window.location.href="login.html";
+    var path=window.location.pathname;
+    var isPublic=path.endsWith("index.html") || path.endsWith("login.html") || path.endsWith("register.html") || path === "/" || path.endsWith("/");
+    if (!isPublic && !user.isLoggedIn) {
+        var prefix = path.includes("/pages/") ? "" : (path.includes("/admin/") ? "../" : "pages/");
+        window.location.href = prefix + "login.html";
     }
 }
+
 function logoutUser() {
     localStorage.removeItem("cr_user_name");
     localStorage.removeItem("cr_user_role");
     localStorage.removeItem("cr_is_logged_in");
-    window.location.href="login.html";
+    var path=window.location.pathname;
+    var prefix = path.includes("/admin/") ? "../" : "";
+    window.location.href=prefix + "login.html";
 }
+
 document.addEventListener("DOMContentLoaded", function(){
-    var logoutBtn=document.getElementById("logout-btn");
-    if (logoutBtn){
-        logoutBtn.addEventListener("click", function(e){
-            e.preventDefault();
-            logoutUser();
-        });
-    }
+    checkAuthStatus();
 });

@@ -99,7 +99,7 @@ function saveUsers(data){
 var resourcesData=loadResources();
 var usersData=loadUsers();
 
-const bookingsData = [
+const defaultBookingsData = [
     {
         id: 101,
         resourceName: "Study Cabin B-12",
@@ -125,6 +125,24 @@ const bookingsData = [
         status: "Upcoming"
     }
 ];
+
+function loadBookings(){
+    var stored=localStorage.getItem("cr_bookings_data");
+    if (stored){
+        try{ 
+            return JSON.parse(stored); 
+        } 
+        catch(e) {}
+    }
+    localStorage.setItem("cr_bookings_data",JSON.stringify(defaultBookingsData));
+    return defaultBookingsData;
+}
+
+function saveBookings(data){
+    localStorage.setItem("cr_bookings_data",JSON.stringify(data));
+}
+
+var bookingsData = loadBookings();
 
 const bookingHistoryData = [
     { 
@@ -200,23 +218,47 @@ const adminStatsData = {
     totalBookings: 320
 };
 
-const pendingRequestsData = [
+const defaultPendingRequestsData = [
     { 
+        id: 1,
         user: "Alice Johnson (Student)", 
         resource: "Study Cabin B-12", 
-        date: "July 26" 
+        date: "July 26",
+        status: "Pending"
     },
     { 
+        id: 2,
         user: "Dr. Smith (Faculty)", 
         resource: "Seminar Hall 1", 
-        date: "July 27" 
+        date: "July 27",
+        status: "Pending"
     },
     { 
+        id: 3,
         user: "Raj Patel (Student)", 
         resource: "Conference Room Alpha", 
-        date: "July 28" 
+        date: "July 28",
+        status: "Pending"
     }
 ];
+
+function loadPendingRequests(){
+    var stored = localStorage.getItem("cr_pending_requests");
+    if (stored){
+        try{ 
+            return JSON.parse(stored); 
+        } 
+        catch(e) {}
+    }
+    localStorage.setItem("cr_pending_requests", JSON.stringify(defaultPendingRequestsData));
+    return defaultPendingRequestsData;
+}
+
+function savePendingRequests(data){
+    localStorage.setItem("cr_pending_requests", JSON.stringify(data));
+}
+
+var pendingRequestsData = loadPendingRequests();
 
 const systemAlertsData = [
     { 

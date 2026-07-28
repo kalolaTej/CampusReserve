@@ -147,6 +147,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
     // ADMIN USERS MANAGEMENT
     var usersTbody=document.querySelector("#admin-users-table tbody");
+    var userSearchInput=document.getElementById("admin-user-search");
     var addUserBtn=document.getElementById("add-user-btn");
 
     function renderAdminUsers(data) {
