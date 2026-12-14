@@ -23,7 +23,6 @@
                 <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
                 <li><a href="rooms.html" class="active"><i class="fa-solid fa-layer-group"></i> Resources</a></li>
                 <li><a href="bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a></li>
-                <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Calendar</a></li>
                 <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
                 <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
             </ul>
@@ -41,11 +40,11 @@
                 <div class="nav-right">
                     <div class="notification-bell">
                         <i class="fa-regular fa-bell"></i>
-                        <span class="badge">3</span>
+                        <span id="notif-badge" class="badge">0</span>
                     </div>
                     <div class="user-profile">
-                        <img src="https://ui-avatars.com/api/?name=Tej+Kalola&background=2563EB&color=fff" alt="User">
-                        <span style="font-weight: 500;">Tej Kalola</span>
+                        <img src="https://ui-avatars.com/api/?name=User&background=2563EB&color=fff" alt="User">
+                        <span style="font-weight: 500;">User</span>
                     </div>
                 </div>
             </nav>
@@ -61,6 +60,7 @@
                             <label style="display: block; margin-bottom: 5px;">Category</label>
                             <select id="category-filter" class="form-control">
                                 <option value="All">All Categories</option>
+                                <option value="Classroom">Classroom</option>
                                 <option value="Laboratory">Laboratory</option>
                                 <option value="Seminar Hall">Seminar Hall</option>
                                 <option value="Study Cabin">Study Cabin</option>
@@ -73,6 +73,7 @@
                                 <option value="All">Any Status</option>
                                 <option value="Available">Available</option>
                                 <option value="Booked">Booked</option>
+                                <option value="Maintenance">Maintenance</option>
                             </select>
                         </div>
                         <div style="flex: 1; min-width: 150px;">
@@ -97,6 +98,7 @@
         </main>
     </div>
     <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
     <script src="../js/utils.js"></script>
     <script src="../js/rooms.js"></script>
 </body>

@@ -1,279 +1,114 @@
-const defaultResourcesData = [
-    {
-        id: 1,
-        name: "Alan Turing Lab",
-        category: "Laboratory",
-        capacity: 40,
-        location: "Block A, 2nd Floor",
-        facilities: "Computers, Projector, Whiteboard",
-        status: "Available",
-        image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80"
-    },
-    {
-        id: 2,
-        name: "Seminar Hall 1",
-        category: "Seminar Hall",
-        capacity: 120,
-        location: "Main Building, Ground Floor",
-        facilities: "Projector, Audio System, AC",
-        status: "Booked",
-        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80"
-    },
-    {
-        id: 3,
-        name: "Study Cabin B-12",
-        category: "Study Cabin",
-        capacity: 4,
-        location: "Library, 1st Floor",
-        facilities: "Power outlets, Wi-Fi",
-        status: "Available",
-        image: "https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?w=400&q=80"
-    },
-    {
-        id: 4,
-        name: "Conference Room Alpha",
-        category: "Conference Room",
-        capacity: 20,
-        location: "Admin Block, 3rd Floor",
-        facilities: "Video Conferencing, Whiteboard",
-        status: "Available",
-        image: "https://images.unsplash.com/photo-1503423571797-2d2bb372094a?w=400&q=80"
-    }
-];
+// use port 8000 for live server, else same-origin /api
+var isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+var API_BASE_URL = (isLocalhost && window.location.port !== "8000")
+    ? "http://localhost:8000/api"
+    : "/api";
 
-const defaultUsersData = [
-    {
-        id: 1,
-        name: "Alice Johnson",
-        role: "Student",
-        email: "alice@student.campus.edu",
-        department: "CSE"
-    },
-    {
-        id: 2,
-        name: "Dr. Bob Smith",
-        role: "Faculty",
-        email: "bob@campus.edu",
-        department: "ECE"
-    },
-    {
-        id: 3,
-        name: "Raj Patel",
-        role: "Student",
-        email: "raj@student.campus.edu",
-        department: "CSE"
-    }
-];
-
-function loadResources(){
-    var stored=localStorage.getItem("cr_resources_data");
-    if (stored){
-        try{ 
-            return JSON.parse(stored); 
-        } 
-        catch(e) {}
-    }
-    localStorage.setItem("cr_resources_data",JSON.stringify(defaultResourcesData));
-    return defaultResourcesData;
+function getAuthToken() {
+    return localStorage.getItem("cr_access_token") || "";
 }
 
-function saveResources(data){
-    localStorage.setItem("cr_resources_data",JSON.stringify(data));
+function getStoredUser() {
+    var data = localStorage.getItem("cr_user");
+    if (!data) return null;
+    try {
+        return JSON.parse(data);
+    } catch (error) {
+        return null;
+    }
 }
 
-function loadUsers(){
-    var stored=localStorage.getItem("cr_users_data");
-    if (stored){
-        try{ 
-            return JSON.parse(stored); 
-        } 
-        catch(e) {}
+function setAuthSession(data) {
+    if (!data) return;
+    if (data.accessToken) {
+        localStorage.setItem("cr_access_token", data.accessToken);
     }
-    localStorage.setItem("cr_users_data",JSON.stringify(defaultUsersData));
-    return defaultUsersData;
+    if (data.refreshToken) {
+        localStorage.setItem("cr_refresh_token", data.refreshToken);
+    }
+    if (data.user) {
+        localStorage.setItem("cr_user", JSON.stringify(data.user));
+        localStorage.setItem("cr_user_name", data.user.name || "");
+        localStorage.setItem("cr_user_role", data.user.role || "student");
+        localStorage.setItem("cr_is_logged_in", "true");
+    }
 }
 
-function saveUsers(data){
-    localStorage.setItem("cr_users_data",JSON.stringify(data));
-}
-var resourcesData=loadResources();
-var usersData=loadUsers();
-
-const defaultBookingsData = [
-    {
-        id: 101,
-        resourceName: "Study Cabin B-12",
-        date: "Oct 26",
-        startTime: "14:00",
-        endTime: "16:00",
-        status: "Active"
-    },
-    {
-        id: 102,
-        resourceName: "Alan Turing Lab",
-        date: "Oct 28",
-        startTime: "10:00",
-        endTime: "12:00",
-        status: "Upcoming"
-    },
-    {
-        id: 103,
-        resourceName: "Conference Room Alpha",
-        date: "Oct 30",
-        startTime: "09:00",
-        endTime: "11:00",
-        status: "Upcoming"
-    }
-];
-
-function loadBookings(){
-    var stored=localStorage.getItem("cr_bookings_data");
-    if (stored){
-        try{ 
-            return JSON.parse(stored); 
-        } 
-        catch(e) {}
-    }
-    localStorage.setItem("cr_bookings_data",JSON.stringify(defaultBookingsData));
-    return defaultBookingsData;
+function clearAuthSession() {
+    localStorage.removeItem("cr_access_token");
+    localStorage.removeItem("cr_refresh_token");
+    localStorage.removeItem("cr_user");
+    localStorage.removeItem("cr_user_name");
+    localStorage.removeItem("cr_user_role");
+    localStorage.removeItem("cr_is_logged_in");
 }
 
-function saveBookings(data){
-    localStorage.setItem("cr_bookings_data",JSON.stringify(data));
+function getLoginPageUrl() {
+    var path = window.location.pathname;
+    if (path.indexOf("/pages/admin/") !== -1) return "../login.html";
+    if (path.indexOf("/pages/") !== -1) return "login.html";
+    return "pages/login.html";
 }
 
-var bookingsData = loadBookings();
+async function sendRequest(endpoint, method, bodyData) {
+    var headers = {
+        "Content-Type": "application/json"
+    };
 
-const bookingHistoryData = [
-    { 
-        id: "#105", 
-        resourceName: "Conference Room Alpha", 
-        date: "2023-10-15", 
-        time: "09:00 - 11:00", 
-        status: "Completed" 
-    },
-    { 
-        id: "#104", 
-        resourceName: "Alan Turing Lab", 
-        date: "2023-10-10", 
-        time: "13:00 - 15:00", 
-        status: "Completed" 
-    },
-    { 
-        id: "#100", 
-        resourceName: "Seminar Hall 1", 
-        date: "2023-10-05", 
-        time: "10:00 - 12:00", 
-        status: "Cancelled" 
-    },
-    { 
-        id: "#098", 
-        resourceName: "Study Cabin B-12", 
-        date: "2023-09-28", 
-        time: "14:00 - 16:00", 
-        status: "Completed" 
+    var token = getAuthToken();
+    if (token) {
+        headers["Authorization"] = "Bearer " + token;
     }
-];
 
-const popularResourcesData = [
-    { 
-        name: "Seminar Hall 1", 
-        category: "Seminar Hall", 
-        bookingsThisMonth: 45 
-    },
-    { 
-        name: "Alan Turing Lab", 
-        category: "Laboratory", 
-        bookingsThisMonth: 32 
-    },
-    { 
-        name: "Study Cabin B-12", 
-        category: "Study Cabin", 
-        bookingsThisMonth: 28 
-    },
-    { 
-        name: "Conference Room Alpha", 
-        category: "Conference Room", 
-        bookingsThisMonth: 19 
+    var options = {
+        method: method,
+        headers: headers,
+        credentials: "include"
+    };
+
+    if (bodyData && method !== "GET") {
+        options.body = JSON.stringify(bodyData);
     }
-];
 
-const facultyScheduleData = [
-    {
-        time: "09:00 - 11:00",
-        resource: "Seminar Hall 1",
-        purpose: "Data Structures Lecture"
-    },
-    {
-        time: "14:00 - 16:00",
-        resource: "Alan Turing Lab",
-        purpose: "Lab Session Batch A"
+    var response = await fetch(API_BASE_URL + endpoint, options);
+
+    if (response.status === 401 && endpoint.indexOf("/auth/login") === -1) {
+        clearAuthSession();
+        var path = window.location.pathname;
+        var isPublicPage = path.endsWith("login.html") || path.endsWith("register.html") || path.endsWith("index.html") || path === "/";
+        if (!isPublicPage) {
+            window.location.href = getLoginPageUrl();
+        }
+        throw new Error("Session expired. Please login again.");
     }
-];
 
-const adminStatsData = {
-    totalResources: 42,
-    totalUsers: 1250,
-    resourceUtilization: "85%",
-    totalBookings: 320
-};
-
-const defaultPendingRequestsData = [
-    { 
-        id: 1,
-        user: "Alice Johnson (Student)", 
-        resource: "Study Cabin B-12", 
-        date: "July 26",
-        status: "Pending"
-    },
-    { 
-        id: 2,
-        user: "Dr. Smith (Faculty)", 
-        resource: "Seminar Hall 1", 
-        date: "July 27",
-        status: "Pending"
-    },
-    { 
-        id: 3,
-        user: "Raj Patel (Student)", 
-        resource: "Conference Room Alpha", 
-        date: "July 28",
-        status: "Pending"
+    var jsonData = null;
+    try {
+        jsonData = await response.json();
+    } catch (e) {
+        jsonData = null;
     }
-];
 
-function loadPendingRequests(){
-    var stored = localStorage.getItem("cr_pending_requests");
-    if (stored){
-        try{ 
-            return JSON.parse(stored); 
-        } 
-        catch(e) {}
+    if (!response.ok) {
+        var msg = (jsonData && jsonData.message) ? jsonData.message : "Something went wrong";
+        throw new Error(msg);
     }
-    localStorage.setItem("cr_pending_requests", JSON.stringify(defaultPendingRequestsData));
-    return defaultPendingRequestsData;
+
+    return jsonData;
 }
 
-function savePendingRequests(data){
-    localStorage.setItem("cr_pending_requests", JSON.stringify(data));
+function apiGet(endpoint) {
+    return sendRequest(endpoint, "GET");
 }
 
-var pendingRequestsData = loadPendingRequests();
+function apiPost(endpoint, bodyData) {
+    return sendRequest(endpoint, "POST", bodyData || {});
+}
 
-const systemAlertsData = [
-    { 
-        type: "warning", 
-        icon: "fa-triangle-exclamation", 
-        message: "Server maintenance scheduled for Oct 30." 
-    },
-    { 
-        type: "info", 
-        icon: "fa-circle-info", 
-        message: "3 new faculty accounts pending verification." 
-    },
-    {
-        type: "error", 
-        icon: "fa-wrench", 
-        message: "Projector in Room 102 reported broken." 
-    }
-];
+function apiPut(endpoint, bodyData) {
+    return sendRequest(endpoint, "PUT", bodyData || {});
+}
+
+function apiDelete(endpoint) {
+    return sendRequest(endpoint, "DELETE");
+}

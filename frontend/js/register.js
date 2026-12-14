@@ -1,37 +1,40 @@
-document.addEventListener("DOMContentLoaded", function(){
-    var registerForm=document.getElementById("register-form");
+document.addEventListener("DOMContentLoaded", function () {
+    var registerForm = document.getElementById("register-form");
 
-    if (registerForm){
-        registerForm.addEventListener("submit",function(e){
+    if (registerForm) {
+        registerForm.addEventListener("submit", async function (e) {
             e.preventDefault();
-            var name=document.getElementById("fullname").value.trim();
-            var email=document.getElementById("email").value.trim();
-            var pass=document.getElementById("password").value;
-            var confirmPass=document.getElementById("confirm-password").value;
-            var role=document.getElementById("role").value;
+            var name = document.getElementById("fullname").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var pass = document.getElementById("password").value;
+            var confirmPass = document.getElementById("confirm-password").value;
+            var role = document.getElementById("role").value;
 
-            if (!name || !email){
+            if (!name || !email) {
                 alert("Please fill in all fields.");
                 return;
             }
-            if (pass!==confirmPass){
+            if (pass !== confirmPass) {
                 alert("Passwords do not match!");
                 return;
             }
-            if (pass.length<6){
+            if (pass.length < 6) {
                 alert("Password must be at least 6 characters.");
                 return;
             }
-            saveCredentials(email,pass);
-            saveUser(name,role);
-            if(role==="student"){
-                window.location.href = "dashboard.html";
-            } 
-            else if(role==="faculty"){
-                window.location.href = "dashboard-faculty.html";
-            }
-            else if(role==="admin"){
-                window.location.href = "dashboard-admin.html";
+
+            try {
+                await apiPost("/auth/register", {
+                    name: name,
+                    email: email,
+                    password: pass,
+                    role: role
+                });
+
+                alert("Registration successful! Please login with your credentials.");
+                window.location.href = "login.html";
+            } catch (error) {
+                alert(error.message || "Registration failed. Please try again.");
             }
         });
     }

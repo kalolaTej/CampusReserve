@@ -22,7 +22,6 @@
                 <li><a href="dashboard-admin.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
                 <li><a href="admin/admin-resources.html"><i class="fa-solid fa-layer-group"></i> Manage Resources</a></li>
                 <li><a href="admin/admin-users.html"><i class="fa-solid fa-users"></i> Manage Users</a></li>
-                <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Master Calendar</a></li>
                 <li><a href="reports.html" class="active"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
             </ul>
         </aside>
@@ -62,7 +61,7 @@
                                         <th>Total Bookings (This Month)</th>
                                     </tr>
                                 </thead>
-                                <!-- Populated dynamically by chart-init.js from api.js -->
+                                <!-- Populated dynamically by chart-init.js from API -->
                                 <tbody id="popular-resources-body">
                                 </tbody>
                             </table>
@@ -76,6 +75,7 @@
     <!-- Chart.js & Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
     <script src="../js/utils.js"></script>
     <script src="../js/chart-init.js"></script>
 </body>

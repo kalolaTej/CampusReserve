@@ -1,20 +1,27 @@
 document.addEventListener("DOMContentLoaded", function () {
-    var filter_but=document.getElementById("apply-filters");
-    var search_inp=document.getElementById("resource-search");
+    var filter_but = document.getElementById("apply-filters");
+    var search_inp = document.getElementById("resource-search");
 
-    function displayResource(data){
-        var container=document.getElementById("resources-container");
+    var urlParams = new URLSearchParams(window.location.search);
+    var initialSearch = urlParams.get("search");
+    if (search_inp && initialSearch) {
+        search_inp.value = initialSearch;
+    }
+
+    function displayResource(data) {
+        var container = document.getElementById("resources-container");
         if (!container) return;
-        container.innerHTML="";
-        if (data.length===0){
-            container.innerHTML="<p>No resources found matching your criteria.</p>";
+        container.innerHTML = "";
+        if (!data || data.length === 0) {
+            container.innerHTML = "<p>No resources found matching your criteria.</p>";
             return;
         }
 
-        for (var i=0;i<data.length;i++){
-            var src=data[i];
-            var badge=(src.status === "Booked" ? "badge-warning" : "badge-success");
-            var card=`
+        for (var i = 0; i < data.length; i++) {
+            var src = data[i];
+            var statusText = src.availabilityStatus || (src.status === "maintenance" ? "Maintenance" : "Available");
+            var badge = statusText === "Available" ? "badge-success" : (statusText === "Maintenance" ? "badge-danger" : "badge-warning");
+            var card = `
                 <div class="card">
                     <img src="${src.image}" alt="${src.name}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
                     <h3>${src.name}</h3>
@@ -24,44 +31,45 @@ document.addEventListener("DOMContentLoaded", function () {
                         <p><strong>Location:</strong> ${src.location}</p>
                     </div>
                     <div class="mt-2 mb-3">
-                        <span class="badge ${badge}">${src.status}</span>
+                        <span class="badge ${badge}">${statusText}</span>
                     </div>
-                    <a href="room-details.html?id=${src.id}" class="btn btn-primary" style="display: block;">View Details</a>
+                    <a href="room-details.html?id=${src._id}" class="btn btn-primary" style="display: block;">View Details</a>
                 </div>
             `;
-            container.innerHTML+=card;
+            container.innerHTML += card;
         }
     }
 
-    function filterResources(){
-        var category=document.getElementById("category-filter").value;
-        var availability = document.getElementById("availability-filter").value;
-        var capacity = document.getElementById("capacity-filter").value;
-        var search=search_inp ? search_inp.value.toLowerCase() : "";
+    async function loadAndFilterResources() {
+        var container = document.getElementById("resources-container");
+        if (!container) return;
 
-        if (typeof resourcesData==='undefined') return;
+        var category = document.getElementById("category-filter")?.value || "All";
+        var availability = document.getElementById("availability-filter")?.value || "All";
+        var capacity = document.getElementById("capacity-filter")?.value || "All";
+        var search = search_inp ? search_inp.value.trim() : "";
 
-        var filter=resourcesData.filter(function(res){
-            var matchCategory=(category==="All" || res.category===category);
-            var matchStatus=(availability==="All" || res.status===availability);
-            var matchSearch=(res.name.toLowerCase().includes(search));
-            var matchCapacity=true;
-            if (capacity==="Small") matchCapacity=res.capacity<=10;
-            if (capacity==="Medium") matchCapacity=res.capacity>10 && res.capacity<=50;
-            if (capacity==="Large") matchCapacity=res.capacity>50;
+        var params = new URLSearchParams();
+        if (category !== "All") params.append("category", category);
+        if (availability !== "All") params.append("availability", availability);
+        if (capacity !== "All") params.append("capacity", capacity);
+        if (search) params.append("search", search);
 
-            return matchCategory && matchStatus && matchSearch && matchCapacity;
-        });
-        displayResource(filter);
+        try {
+            var response = await apiGet("/resources?" + params.toString());
+            displayResource(response.data || []);
+        } catch (error) {
+            container.innerHTML = `<p class="text-error">${error.message || "Failed to load resources."}</p>`;
+        }
     }
 
-    if (document.getElementById("resources-container") && typeof resourcesData !== 'undefined'){
-        displayResource(resourcesData);
+    if (document.getElementById("resources-container")) {
+        loadAndFilterResources();
     }
-    if (filter_but){
-        filter_but.addEventListener("click",filterResources);
+    if (filter_but) {
+        filter_but.addEventListener("click", loadAndFilterResources);
     }
-    if (search_inp){
-        search_inp.addEventListener("keyup", filterResources);
+    if (search_inp) {
+        search_inp.addEventListener("keyup", loadAndFilterResources);
     }
 });

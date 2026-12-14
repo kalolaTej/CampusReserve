@@ -1,224 +1,260 @@
-function loadStudentDashboard(){
-    var activeCount=0;
-    var upcomingCount=0;
-    var completedCount=0;
+async function loadStudentDashboard() {
+    try {
+        var res = await apiGet("/dashboard/student");
+        var data = res.data || {};
+        var stats = data.stats || {};
 
-    for (var i=0;i<bookingsData.length;i++) {
-        if (bookingsData[i].status === "Active") activeCount++;
-        if (bookingsData[i].status === "Upcoming") upcomingCount++;
-        if (bookingsData[i].status === "Completed") completedCount++;
-    }
+        var activeEl = document.getElementById("stat-active");
+        var upcomingEl = document.getElementById("stat-upcoming");
+        var completedEl = document.getElementById("stat-completed");
 
-    var activeEl=document.getElementById("stat-active");
-    var upcomingEl=document.getElementById("stat-upcoming");
-    var completedEl=document.getElementById("stat-completed");
+        if (activeEl) activeEl.textContent = stats.activeBookings || 0;
+        if (upcomingEl) upcomingEl.textContent = stats.upcomingBookings || 0;
+        if (completedEl) completedEl.textContent = stats.completedBookings || 0;
 
-    if (activeEl) activeEl.textContent=activeCount;
-    if (upcomingEl) upcomingEl.textContent=upcomingCount;
-    if (completedEl) completedEl.textContent=completedCount;
+        var bookingsTbody = document.getElementById("upcoming-bookings-body");
+        if (bookingsTbody) {
+            var upcoming = data.upcomingBookings || [];
+            bookingsTbody.innerHTML = "";
 
-    var bookingsTbody=document.getElementById("upcoming-bookings-body");
-    if (bookingsTbody){
-        bookingsTbody.innerHTML = "";
-        for (var j=0;j<bookingsData.length;j++){
-            var b=bookingsData[j];
-            var badgeClass=b.status === "Active" ? "badge-success" : "badge-warning";
-            var tr = document.createElement("tr");
-            tr.innerHTML = `
-                <td>${b.resourceName}</td>
-                <td>${b.date}, ${b.startTime} - ${b.endTime}</td>
-                <td><span class="badge ${badgeClass}">${b.status}</span></td>
-            `;
-            bookingsTbody.appendChild(tr);
-        }
-    }
+            if (upcoming.length === 0) {
+                bookingsTbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#64748b;">No upcoming bookings.</td></tr>';
+            } else {
+                for (var i = 0; i < upcoming.length; i++) {
+                    var b = upcoming[i];
+                    var badgeClass = b.status === "approved" ? "badge-success" : "badge-warning";
+                    var statusText = b.status.charAt(0).toUpperCase() + b.status.slice(1);
+                    var resName = b.resourceId ? b.resourceId.name : "Resource";
 
-    var container=document.getElementById("resources-container");
-    if (container){
-        container.innerHTML = "";
-        var count=0;
-        for (var k=0;k<resourcesData.length;k++) {
-            if (resourcesData[k].status === "Available" && count<2){
-                var res=resourcesData[k];
-                container.innerHTML += `
-                    <div class="card" style="padding: 10px;">
-                        <img src="${res.image}" alt="${res.name}" style="width: 100%; height: 80px; object-fit: cover; border-radius: 5px; margin-bottom: 8px;">
-                        <h4 style="font-size: 0.9rem; margin-bottom: 3px;">${res.name}</h4>
-                        <p style="font-size: 0.8rem; color: #64748b;">${res.category}</p>
-                        <a href="room-details.html?id=${res.id}" style="font-size: 0.8rem; color: #2563EB;">View &rarr;</a>
-                    </div>
-                `;
-                count++;
+                    var tr = document.createElement("tr");
+                    tr.innerHTML =
+                        "<td>" + resName + "</td>" +
+                        "<td>" + b.date + ", " + b.startTime + " - " + b.endTime + "</td>" +
+                        '<td><span class="badge ' + badgeClass + '">' + statusText + "</span></td>";
+                    bookingsTbody.appendChild(tr);
+                }
             }
         }
-    }
-}
 
-function loadFacultyDashboard(){
+        var container = document.getElementById("resources-container");
+        if (container) {
+            var resources = data.availableResources || [];
+            container.innerHTML = "";
 
-    var tbody=document.getElementById("faculty-schedule-body");
-    if (tbody){
-        tbody.innerHTML="";
-        for (var i=0;i<facultyScheduleData.length;i++){
-            var s=facultyScheduleData[i];
-            var tr=document.createElement("tr");
-            tr.innerHTML = `
-                <td>${s.time}</td>
-                <td>${s.resource}</td>
-                <td>${s.purpose}</td>
-                <td>
-                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" onclick="modifyFacultySchedule(${i})">
-                        <i class="fa-solid fa-pen-to-square"></i> Modify
-                    </button>
-                </td>
-            `;
-            tbody.appendChild(tr);
+            if (resources.length === 0) {
+                container.innerHTML = '<p style="color:#64748b;">No active resources found.</p>';
+            } else {
+                var limit = resources.length < 2 ? resources.length : 2;
+                for (var k = 0; k < limit; k++) {
+                    var item = resources[k];
+                    container.innerHTML +=
+                        '<div class="card" style="padding: 10px;">' +
+                        '<img src="' + item.image + '" alt="' + item.name + '" style="width: 100%; height: 80px; object-fit: cover; border-radius: 5px; margin-bottom: 8px;">' +
+                        '<h4 style="font-size: 0.9rem; margin-bottom: 3px;">' + item.name + "</h4>" +
+                        '<p style="font-size: 0.8rem; color: #64748b;">' + item.category + "</p>" +
+                        '<a href="room-details.html?id=' + item._id + '" style="font-size: 0.8rem; color: #2563EB;">View &rarr;</a>' +
+                        "</div>";
+                }
+            }
         }
+    } catch (error) {
+        console.error("Student dashboard error:", error);
     }
-    var todayEl=document.getElementById("stat-today");
-    var recurringEl=document.getElementById("stat-recurring");
-    var pendingEl=document.getElementById("stat-pending-faculty");
-
-    if(todayEl) todayEl.textContent=facultyScheduleData.length;
-    if(recurringEl) recurringEl.textContent=3;
-    if(pendingEl) pendingEl.textContent = 1;
 }
 
-function modifyFacultySchedule(index){
-    if (typeof facultyScheduleData === 'undefined' || !facultyScheduleData[index]) return;
-    var item = facultyScheduleData[index];
-    var newTime = prompt("Modify Schedule Time:", item.time);
-    if (newTime === null) return;
-    var newPurpose = prompt("Modify Purpose:", item.purpose);
+async function loadFacultyDashboard() {
+    try {
+        var res = await apiGet("/dashboard/faculty");
+        var data = res.data || {};
+        var stats = data.stats || {};
+
+        var todayEl = document.getElementById("stat-today");
+        var recurringEl = document.getElementById("stat-recurring");
+        var pendingEl = document.getElementById("stat-pending-faculty");
+
+        if (todayEl) todayEl.textContent = stats.todayReservations || 0;
+        if (recurringEl) recurringEl.textContent = stats.recurringBookings || 0;
+        if (pendingEl) pendingEl.textContent = stats.pendingRequests || 0;
+
+        var tbody = document.getElementById("faculty-schedule-body");
+        if (tbody) {
+            var scheduleList = (data.todaySchedule && data.todaySchedule.length > 0)
+                ? data.todaySchedule
+                : (data.upcomingBookings || []);
+
+            tbody.innerHTML = "";
+
+            if (scheduleList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center" style="color:#64748b;">No scheduled sessions found.</td></tr>';
+            } else {
+                for (var i = 0; i < scheduleList.length; i++) {
+                    var s = scheduleList[i];
+                    var resName = s.resourceId ? s.resourceId.name : "Resource";
+                    var tr = document.createElement("tr");
+                    tr.innerHTML =
+                        "<td>" + s.date + " (" + s.startTime + " - " + s.endTime + ")</td>" +
+                        "<td>" + resName + "</td>" +
+                        "<td>" + s.purpose + "</td>" +
+                        '<td><button class="btn btn-secondary modify-faculty-btn" data-id="' + s._id + '" data-start="' + s.startTime + '" data-end="' + s.endTime + '" data-purpose="' + s.purpose + '" style="padding: 5px 10px; font-size: 0.8rem;"><i class="fa-solid fa-pen-to-square"></i> Modify</button></td>';
+                    tbody.appendChild(tr);
+                }
+
+                var editBtns = tbody.querySelectorAll(".modify-faculty-btn");
+                for (var j = 0; j < editBtns.length; j++) {
+                    editBtns[j].addEventListener("click", function () {
+                        modifyFacultySchedule(
+                            this.getAttribute("data-id"),
+                            this.getAttribute("data-start"),
+                            this.getAttribute("data-end"),
+                            this.getAttribute("data-purpose")
+                        );
+                    });
+                }
+            }
+        }
+    } catch (error) {
+        console.error("Faculty dashboard error:", error);
+    }
+}
+
+async function modifyFacultySchedule(bookingId, currentStart, currentEnd, currentPurpose) {
+    var newStart = prompt("Modify Start Time (HH:mm):", currentStart);
+    if (newStart === null) return;
+    var newEnd = prompt("Modify End Time (HH:mm):", currentEnd);
+    if (newEnd === null) return;
+    var newPurpose = prompt("Modify Purpose:", currentPurpose);
     if (newPurpose === null) return;
 
-    item.time = newTime.trim() || item.time;
-    item.purpose = newPurpose.trim() || item.purpose;
-    alert("Schedule updated successfully!");
-    loadFacultyDashboard();
-}
-
-function loadAdminDashboard(){
-
-    var pendingCount = 0;
-    if (typeof pendingRequestsData !== 'undefined') {
-        for (var p = 0; p < pendingRequestsData.length; p++) {
-            if (pendingRequestsData[p].status === "Pending") pendingCount++;
-        }
-    }
-
-    var totalResourcesEl=document.getElementById("stat-total-resources");
-    var totalUsersEl=document.getElementById("stat-total-users");
-    var pendingApprovalsEl=document.getElementById("stat-pending-approvals");
-    var utilizationEl=document.getElementById("stat-utilization");
-
-    if (totalResourcesEl) totalResourcesEl.textContent=adminStatsData.totalResources;
-    if (totalUsersEl) totalUsersEl.textContent=adminStatsData.totalUsers.toLocaleString();
-    if (pendingApprovalsEl) pendingApprovalsEl.textContent=pendingCount;
-    if (utilizationEl) utilizationEl.textContent=adminStatsData.resourceUtilization;
-
-    var notifBadge=document.getElementById("notif-badge");
-    if (notifBadge) notifBadge.textContent=pendingCount;
-    var tbody=document.getElementById("admin-requests-body");
-    if (tbody && typeof pendingRequestsData !== 'undefined'){
-        tbody.innerHTML="";
-        for (var i=0;i<pendingRequestsData.length;i++) {
-            var req=pendingRequestsData[i];
-            var tr=document.createElement("tr");
-            var statusBadge = `<span class="badge badge-warning">Pending</span>`;
-            var actionBtns = `
-                <button class="btn btn-success" style="padding: 4px 8px; font-size: 0.8rem;" onclick="approveRequest(this, ${i})">
-                    <i class="fa-solid fa-check"></i>
-                </button>
-                <button class="btn btn-danger" style="padding: 4px 8px; font-size: 0.8rem;" onclick="rejectRequest(this, ${i})">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            `;
-            if (req.status === "Approved") {
-                statusBadge = `<span class="badge badge-success">Approved</span>`;
-                actionBtns = `<span style='color:#22C55E; font-weight:500;'>Approved</span>`;
-            } else if (req.status === "Rejected") {
-                statusBadge = `<span class="badge badge-danger">Rejected</span>`;
-                actionBtns = `<span style='color:#EF4444; font-weight:500;'>Rejected</span>`;
-            }
-
-            tr.innerHTML = `
-                <td>${req.user}</td>
-                <td>${req.resource}</td>
-                <td>${statusBadge}</td>
-                <td>${actionBtns}</td>
-            `;
-            tbody.appendChild(tr);
-        }
-    }
-
-    var alertsList=document.getElementById("system-alerts-list");
-    if (alertsList){
-        alertsList.innerHTML = "";
-        var colorMap={ warning: "#F59E0B", info: "#2563EB", error: "#EF4444" };
-        for (var j=0;j<systemAlertsData.length;j++) {
-            var alert=systemAlertsData[j];
-            var isLast=(j===systemAlertsData.length-1);
-            var li=document.createElement("li");
-            li.style="padding: 10px; display: flex; align-items: center;" + (isLast ? "" : " border-bottom: 1px solid #E2E8F0;");
-            li.innerHTML = `
-                <i class="fa-solid ${alert.icon}" style="margin-right: 10px; color: ${colorMap[alert.type]};"></i>
-                ${alert.message}
-            `;
-            alertsList.appendChild(li);
-        }
-    }
-}
-function approveRequest(btn, index){
-    if (typeof pendingRequestsData !== 'undefined' && pendingRequestsData[index]) {
-        pendingRequestsData[index].status = "Approved";
-        if (typeof savePendingRequests === 'function') savePendingRequests(pendingRequestsData);
-
-        var reqId = pendingRequestsData[index].id;
-        var reqResource = pendingRequestsData[index].resource;
-        if (typeof bookingsData !== 'undefined') {
-            for (var b = 0; b < bookingsData.length; b++) {
-                if ((reqId && bookingsData[b].id == reqId) || bookingsData[b].resourceName === reqResource) {
-                    bookingsData[b].status = "Active";
-                    break;
-                }
-            }
-            if (typeof saveBookings === 'function') saveBookings(bookingsData);
-        }
-    }
-    loadAdminDashboard();
-}
-
-function rejectRequest(btn, index){
-    if (typeof pendingRequestsData !== 'undefined' && pendingRequestsData[index]) {
-        pendingRequestsData[index].status = "Rejected";
-        if (typeof savePendingRequests === 'function') savePendingRequests(pendingRequestsData);
-
-        var reqId = pendingRequestsData[index].id;
-        var reqResource = pendingRequestsData[index].resource;
-        if (typeof bookingsData !== 'undefined') {
-            for (var b = 0; b < bookingsData.length; b++) {
-                if ((reqId && bookingsData[b].id == reqId) || bookingsData[b].resourceName === reqResource) {
-                    bookingsData[b].status = "Cancelled";
-                    break;
-                }
-            }
-            if (typeof saveBookings === 'function') saveBookings(bookingsData);
-        }
-    }
-    loadAdminDashboard();
-}
-
-
-document.addEventListener("DOMContentLoaded", function(){
-    var page=window.location.pathname;
-    if(page.includes("dashboard-admin.html")){
-        loadAdminDashboard();
-    } 
-    else if(page.includes("dashboard-faculty.html")){
+    try {
+        await apiPut("/bookings/" + bookingId, {
+            startTime: newStart.trim() || currentStart,
+            endTime: newEnd.trim() || currentEnd,
+            purpose: newPurpose.trim() || currentPurpose
+        });
+        alert("Schedule updated successfully!");
         loadFacultyDashboard();
-    } 
-    else if(page.includes("dashboard.html")){
+    } catch (error) {
+        alert(error.message || "Failed to update schedule");
+    }
+}
+
+async function loadAdminDashboard() {
+    try {
+        var res = await apiGet("/dashboard/admin");
+        var data = res.data || {};
+        var stats = data.stats || {};
+
+        var totalResourcesEl = document.getElementById("stat-total-resources");
+        var totalUsersEl = document.getElementById("stat-total-users");
+        var pendingApprovalsEl = document.getElementById("stat-pending-approvals");
+        var utilizationEl = document.getElementById("stat-utilization");
+
+        if (totalResourcesEl) totalResourcesEl.textContent = stats.totalResources || 0;
+        if (totalUsersEl) totalUsersEl.textContent = (stats.totalUsers || 0).toLocaleString();
+        if (pendingApprovalsEl) pendingApprovalsEl.textContent = stats.pendingApprovals || 0;
+        if (utilizationEl) utilizationEl.textContent = stats.resourceUtilization || "0%";
+
+        var tbody = document.getElementById("admin-requests-body");
+        if (tbody) {
+            var requests = data.recentRequests || [];
+            tbody.innerHTML = "";
+
+            if (requests.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center" style="color:#64748b;">No pending booking requests.</td></tr>';
+            } else {
+                for (var i = 0; i < requests.length; i++) {
+                    var r = requests[i];
+                    var userLabel = "User";
+                    if (r.userId) {
+                        var roleName = r.userId.role.charAt(0).toUpperCase() + r.userId.role.slice(1);
+                        userLabel = r.userId.name + " (" + roleName + ")";
+                    }
+                    var resName = r.resourceId ? r.resourceId.name : "Resource";
+
+                    var tr = document.createElement("tr");
+                    tr.innerHTML =
+                        "<td>" + userLabel + "</td>" +
+                        "<td>" + resName + '<br><small style="color:#64748b;">' + r.date + " " + r.startTime + "-" + r.endTime + "</small></td>" +
+                        '<td><span class="badge badge-warning">Pending</span></td>' +
+                        '<td>' +
+                        '<button class="btn btn-success approve-req-btn" data-id="' + r._id + '" style="padding: 4px 8px; font-size: 0.8rem;"><i class="fa-solid fa-check"></i></button> ' +
+                        '<button class="btn btn-danger reject-req-btn" data-id="' + r._id + '" style="padding: 4px 8px; font-size: 0.8rem;"><i class="fa-solid fa-xmark"></i></button>' +
+                        "</td>";
+                    tbody.appendChild(tr);
+                }
+
+                var approveBtns = tbody.querySelectorAll(".approve-req-btn");
+                for (var a = 0; a < approveBtns.length; a++) {
+                    approveBtns[a].addEventListener("click", function () {
+                        approveRequest(this.getAttribute("data-id"));
+                    });
+                }
+
+                var rejectBtns = tbody.querySelectorAll(".reject-req-btn");
+                for (var b = 0; b < rejectBtns.length; b++) {
+                    rejectBtns[b].addEventListener("click", function () {
+                        rejectRequest(this.getAttribute("data-id"));
+                    });
+                }
+            }
+        }
+
+        var alertsList = document.getElementById("system-alerts-list");
+        if (alertsList) {
+            var alerts = data.alerts || [];
+            alertsList.innerHTML = "";
+
+            if (alerts.length === 0) {
+                alertsList.innerHTML = '<li style="padding: 10px; color:#64748b;">No system alerts right now.</li>';
+            } else {
+                var colorMap = { warning: "#F59E0B", info: "#2563EB", error: "#EF4444" };
+                for (var j = 0; j < alerts.length; j++) {
+                    var item = alerts[j];
+                    var borderStyle = (j === alerts.length - 1) ? "" : " border-bottom: 1px solid #E2E8F0;";
+                    var iconColor = colorMap[item.type] || "#2563EB";
+                    var iconName = item.icon || "fa-circle-info";
+
+                    var li = document.createElement("li");
+                    li.style = "padding: 10px; display: flex; align-items: center;" + borderStyle;
+                    li.innerHTML = '<i class="fa-solid ' + iconName + '" style="margin-right: 10px; color: ' + iconColor + ';"></i>' + item.message;
+                    alertsList.appendChild(li);
+                }
+            }
+        }
+    } catch (error) {
+        console.error("Admin dashboard error:", error);
+    }
+}
+
+async function approveRequest(bookingId) {
+    try {
+        await apiPut("/bookings/" + bookingId + "/approve", {});
+        loadAdminDashboard();
+    } catch (error) {
+        alert(error.message || "Failed to approve request");
+    }
+}
+
+async function rejectRequest(bookingId) {
+    var reason = prompt("Enter reason for rejection (optional):", "Slot unavailable");
+    if (reason === null) return;
+    try {
+        await apiPut("/bookings/" + bookingId + "/reject", {
+            rejectionReason: reason.trim()
+        });
+        loadAdminDashboard();
+    } catch (error) {
+        alert(error.message || "Failed to reject request");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    var page = window.location.pathname;
+    if (page.includes("dashboard-admin.html")) {
+        loadAdminDashboard();
+    } else if (page.includes("dashboard-faculty.html")) {
+        loadFacultyDashboard();
+    } else if (page.includes("dashboard.html")) {
         loadStudentDashboard();
     }
 });

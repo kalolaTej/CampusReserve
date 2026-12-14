@@ -212,9 +212,9 @@
                 <p class="mt-2 text-sm text-gray">Check availability instantly and reserve resources in just a few clicks without any paperwork.</p>
             </div>
             <div class="card feature-card">
-                <i class="fa-solid fa-calendar-check"></i>
+                <i class="fa-solid fa-list-check"></i>
                 <h3>Manage Schedules</h3>
-                <p class="mt-2 text-sm text-gray">View your upcoming bookings on a unified calendar, avoid clashes, and stay perfectly organized.</p>
+                <p class="mt-2 text-sm text-gray">View your upcoming bookings in a unified dashboard, avoid clashes, and stay perfectly organized.</p>
             </div>
             <div class="card feature-card">
                 <i class="fa-solid fa-chart-pie"></i>
@@ -224,7 +224,7 @@
             <div class="card feature-card">
                 <i class="fa-solid fa-bell"></i>
                 <h3>Instant Notifications</h3>
-                <p class="mt-2 text-sm text-gray">Receive email and SMS alerts for booking approvals, modifications, and approaching schedules.</p>
+                <p class="mt-2 text-sm text-gray">Receive instant notifications for booking approvals, modifications, and approaching schedules.</p>
             </div>
             <div class="card feature-card">
                 <i class="fa-solid fa-shield-halved"></i>
@@ -256,7 +256,7 @@
                 <div class="step-number">2</div>
                 <div class="step-content">
                     <h3>Select Date and Time</h3>
-                    <p class="text-gray">Check the real-time calendar to see open slots. Pick your preferred start and end time for the reservation.</p>
+                    <p class="text-gray">Check real-time availability to see open slots. Pick your preferred start and end time for the reservation.</p>
                 </div>
             </div>
             <div class="step-container">
@@ -270,29 +270,25 @@
                 <div class="step-number"><i class="fa-solid fa-check"></i></div>
                 <div class="step-content">
                     <h3>Confirmation</h3>
-                    <p class="text-gray">Receive a confirmation notification. Your booking will now appear on your personal dashboard and calendar.</p>
+                    <p class="text-gray">Receive a confirmation notification. Your booking will now appear on your personal dashboard.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <section class="stats-section">
-        <div class="grid grid-cols-4">
+        <div class="grid grid-cols-3">
             <div class="stat-item">
-                <h3>50+</h3>
+                <h3 id="landing-resources-count">-</h3>
                 <p>Campus Resources</p>
             </div>
             <div class="stat-item">
-                <h3>3,000+</h3>
+                <h3 id="landing-students-count">-</h3>
                 <p>Active Students</p>
             </div>
             <div class="stat-item">
-                <h3>12,500+</h3>
+                <h3 id="landing-bookings-count">-</h3>
                 <p>Successful Bookings</p>
-            </div>
-            <div class="stat-item">
-                <h3>99.9%</h3>
-                <p>Uptime</p>
             </div>
         </div>
     </section>
@@ -312,35 +308,48 @@
             <div>
                 <h4>Platform</h4>
                 <ul>
-                    <li><a href="#">Features</a></li>
-                    <li><a href="#">How it works</a></li>
-                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="pages/login.html">Login</a></li>
                 </ul>
             </div>
             <div>
                 <h4>Resources</h4>
                 <ul>
-                    <li><a href="#">Help Center</a></li>
-                    <li><a href="#">User Guide</a></li>
-                    <li><a href="#">Status</a></li>
+                    <li><a href="pages/rooms.html">Browse Rooms</a></li>
+                    <li><a href="pages/book-resource.html">Book Resource</a></li>
+                    <li><a href="pages/bookings.html">My Bookings</a></li>
                 </ul>
             </div>
             <div>
-                <h4>Contact</h4>
+                <h4>Account</h4>
                 <ul>
-                    <li><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> support@campusreserve.com</li>
-                    <li><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> +91 1234567890</li>
+                    <li><a href="pages/register.html">Create Account</a></li>
+                    <li><a href="pages/login.html">Sign In</a></li>
                 </ul>
-                <div style="margin-top: 20px; display: flex; gap: 15px;">
-                    <a href="#" style="font-size: 1.5rem;"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#" style="font-size: 1.5rem;"><i class="fa-brands fa-github"></i></a>
-                    <a href="#" style="font-size: 1.5rem;"><i class="fa-brands fa-linkedin"></i></a>
-                </div>
             </div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 CampusReserve. All rights reserved.</p>
         </div>
     </footer>
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            try {
+                var res = await apiGet("/dashboard/public");
+                if (res && res.data) {
+                    var rEl = document.getElementById("landing-resources-count");
+                    var sEl = document.getElementById("landing-students-count");
+                    var bEl = document.getElementById("landing-bookings-count");
+                    if (rEl) rEl.textContent = res.data.totalResources ?? 0;
+                    if (sEl) sEl.textContent = res.data.totalStudents ?? 0;
+                    if (bEl) bEl.textContent = res.data.successfulBookings ?? 0;
+                }
+            } catch (e) {
+                // Keep placeholders if server is not running
+            }
+        });
+    </script>
 </body>
 </html>

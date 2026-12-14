@@ -13,7 +13,6 @@ A responsive frontend for a **Smart Campus Resource Management System** that sim
 - Student & Admin Dashboards
 - Resource Booking Interface
 - Booking History
-- Calendar View
 - Room Listing & Details
 - User Profile & Settings
 - Admin Resource Management
@@ -30,7 +29,6 @@ A responsive frontend for a **Smart Campus Resource Management System** that sim
 - Font Awesome
 - Google Fonts
 - Chart.js
-- FullCalendar.js
 
 ---
 
